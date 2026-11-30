@@ -18,8 +18,27 @@ Projet de TP — M1 MIAGE 2026-2027 · Développement web full stack (Angular + 
 
 ---
 
+## Travail en groupe
+
+Ce projet a été réalisé **en groupe**. Chaque membre a développé **sa propre version** de l'application sur son ordinateur, à partir du même sujet et avec **les mêmes fonctionnalités**. L'interface et certains choix de réalisation diffèrent d'une version à l'autre.
+
+| Membre | Dépôt |
+|---|---|
+| Ingride NOUBESSI TAKOUGA | [Serena-Noubessi/TP_WEB](https://github.com/Serena-Noubessi/TP_WEB) (ce dépôt) |
+| Guy Wilfried TCHOUTA | [most-wilfried](https://github.com/most-wilfried) |
+
+---
+
+## Démonstration vidéo
+
+▶️ **[Voir la démonstration de MOST VIBE](https://drive.google.com/file/d/1vVJfwiHd9giGYAmpmZq-ygYH2_7rcXy3/view?usp=sharing)** (22 min, Google Drive)
+
+---
+
 ## Sommaire
 
+- [Travail en groupe](#travail-en-groupe)
+- [Démonstration vidéo](#démonstration-vidéo)
 - [Le projet](#le-projet)
 - [Fonctionnalités](#fonctionnalités)
 - [Captures d'écran](#captures-découran)
@@ -28,7 +47,6 @@ Projet de TP — M1 MIAGE 2026-2027 · Développement web full stack (Angular + 
 - [Démonstration avec des comptes prêts à l'emploi](#démonstration-avec-des-comptes-prêts-à-lemploi)
 - [Tests](#tests)
 - [Documentation](#documentation)
-- [Travail en groupe](#travail-en-groupe)
 
 ---
 
@@ -223,18 +241,6 @@ Détail : [`TESTS_MOST_VIBE.md`](TESTS_MOST_VIBE.md) et [`tests-navigateur/RESUL
 | [`RAPPORT_IA.md`](RAPPORT_IA.md) | Journal daté du travail avec l'assistant IA |
 | [`ATLAS_SETUP.md`](ATLAS_SETUP.md) | Créer la base MongoDB Atlas |
 | [`SUJET_ETUDIANT_TP1.md`](SUJET_ETUDIANT_TP1.md), [`TP2`](SUJET_ETUDIANT_TP2.md), [`TP3`](SUJET_ETUDIANT_TP3.md) | Sujets des séances |
-
----
-
-## Travail en groupe
-
-Ce projet a été réalisé **en groupe**. Chaque membre a développé **sa propre version** de l'application sur son ordinateur, à partir du même sujet et avec **les mêmes fonctionnalités**. L'interface et certains choix de réalisation diffèrent d'une version à l'autre.
-
-
-| Membre | Dépôt |
-|---|---|
-| Ingride NOUBESSI TAKOUGA | [Serena-Noubessi/TP_WEB](https://github.com/Serena-Noubessi/TP_WEB) (ce dépôt) |
-| Guy Wilfried TCHOUTA | [most-wilfried](https://github.com/most-wilfried) |
 
 ---
 
