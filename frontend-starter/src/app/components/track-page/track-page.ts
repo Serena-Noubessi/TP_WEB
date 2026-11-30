@@ -156,11 +156,15 @@ import { WaveformComponent } from '../waveform/waveform';
     .art { position: relative; overflow: hidden; aspect-ratio: 1; border-radius: 18px; background: linear-gradient(140deg, color-mix(in srgb, var(--cat) 30%, var(--mv-card)), color-mix(in srgb, var(--mv-secondary) 25%, var(--mv-card))); }
     .art-icon { position: absolute; inset: 0; display: grid; place-items: center; color: var(--cat); }
     .info { display: grid; gap: 0.45rem; min-width: 0; }
-    .kicker { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; color: color-mix(in srgb, var(--cat) 70%, var(--mv-text)); font-weight: 700; }
+    /* Bandeau sur le dégradé bleu global (.hero) : textes en blanc pour rester lisibles. */
+    .kicker { display: inline-flex; align-items: center; gap: 0.35rem; margin: 0; color: rgb(255 255 255 / 92%); font-weight: 700; }
     h1 { margin: 0; overflow-wrap: anywhere; font-size: clamp(1.4rem, 3vw, 2.1rem); }
-    .by, .credits { margin: 0; color: var(--mv-muted); }
-    .by a { color: var(--mv-primary); font-weight: 700; }
-    .credits { display: inline-flex; align-items: center; gap: 0.35rem; color: var(--mv-secondary-strong); font-size: 0.85rem; font-weight: 600; }
+    .hero h1 { color: white; }
+    .by, .credits { margin: 0; color: rgb(255 255 255 / 90%); }
+    .by a { color: white; font-weight: 700; text-decoration: underline; text-underline-offset: 2px; }
+    .credits { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.85rem; font-weight: 600; }
+    .hero .btn.primary { color: var(--mv-primary-strong); background: white; }
+    .hero .btn.ghost { color: white; border-color: rgb(255 255 255 / 70%); background: transparent; }
     .buttons { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.3rem; }
     .btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.55rem 1rem; border: 1px solid var(--mv-border); border-radius: 999px; font-weight: 700; text-decoration: none; }
     .btn.primary { color: var(--mv-on-accent); border-color: transparent; background: var(--mv-primary); }

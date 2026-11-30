@@ -6,7 +6,7 @@ Ce document relie chaque point de la mission aux tests qui le vérifient.
 
 | Niveau | Commande | Base utilisée |
 |---|---|---|
-| **Serveur** (intégration, vraie API + MongoDB) | `cd backend && npm test` | bases de test séparées `most-vibe-test`, `most-vibe-test-library`, `most-vibe-test-social`, `most-vibe-test-step4`, effacées avant et après |
+| **Serveur** (intégration, vraie API + MongoDB) | `cd backend && npm test` | bases de test séparées `most-vibe-test`, `most-vibe-test-library`, `most-vibe-test-social`, `most-vibe-test-step4`, `most-vibe-test-step6`, effacées avant et après |
 | **Interface** (tests unitaires Angular) | `cd frontend-starter && npm test` | aucune (appels HTTP simulés) |
 | **Navigateur** (recette de bout en bout, Chrome sans fenêtre et **muet**) | `node tests-navigateur/run-all.mjs` | base de démonstration `most-vibe-demo`, remise à zéro avant chaque étape |
 
@@ -22,7 +22,7 @@ Le mot de passe des trois comptes est `MotDePasse123`.
 
 **Légende des colonnes :**
 - « Serveur » cite le fichier de `backend/test/` ;
-- « Navigateur » cite le script de `tests-navigateur/` (E1 à E5 = `etape1` à `etape5`).
+- « Navigateur » cite le script de `tests-navigateur/` (E1 à E6 = `etape1` à `etape6`).
 
 Le résultat de la dernière exécution est en bas de page et dans [`tests-navigateur/RESULTATS.md`](tests-navigateur/RESULTATS.md).
 
@@ -133,6 +133,17 @@ Le résultat de la dernière exécution est en bas de page et dans [`tests-navig
 | Messages de connexion précis (serveur injoignable / identifiants / compte suspendu) | — (interface : `auth.interceptor.spec`) | E5 | ✔ |
 | Sécurité de mise en ligne : CORS limité aux sites autorisés | `api` | — | ✔ |
 
+## Ajouts du 02/11/2026 — Forme d'onde, téléchargement, commentaires, abonnements, playlists
+
+| Point | Serveur | Interface | Navigateur | Résultat |
+|---|---|---|---|---|
+| Forme d'onde calculée, enregistrée et affichée (cartes, bibliothèque, lecteur) ; clic pour se déplacer | `most-vibe-step6` | `step6.spec` | E6 | ✔ |
+| Télécharger : visiteur `401`, sans droit `403`, propriétaire `200` ; nom du fichier = titre | `most-vibe-step6` | `step6.spec` | E6 | ✔ |
+| Commentaires selon les droits ; suppression par l'auteur ou le propriétaire ; notification | `most-vibe-step6` | `step6.spec` | E6 | ✔ |
+| S'abonner à un artiste ; ses pistes publiques dans le fil ; notification | `most-vibe-step6` | `step6.spec` | E6 | ✔ |
+| Partager une playlist avec un ami, la voir, retirer le partage ; pistes filtrées selon le lecteur | `most-vibe-step6` | `step6.spec` | E6 | ✔ |
+| Migration 005 : up, down sans perte, up | `most-vibe-step6` | — | — | ✔ |
+
 ## Fonctions d'origine conservées (non-régression)
 
 | Point | Où | Résultat |
@@ -144,12 +155,10 @@ Le résultat de la dernière exécution est en bas de page et dans [`tests-navig
 
 ## Dernière exécution
 
-Exécution du 16/10/2026, sur l'ordinateur de développement :
-
-| Niveau | Résultat |
-|---|---|
-| Serveur (`cd backend && npm test`) | **34 réussis, 0 échoué** |
-| Interface (`cd frontend-starter && npm test`) | **50 réussis, 0 échoué** |
-| Recette navigateur (`node tests-navigateur/run-all.mjs`) | **197 réussis, 0 échoué** : étape 1 = 30, étape 2 = 38, étape 3 = 51, étape 4 = 49, étape 5 = 29 |
+| Niveau | Date | Résultat |
+|---|---|---|
+| Serveur (`cd backend && npm test`) | 30/11/2026 | **42 réussis, 0 échoué** |
+| Interface (`cd frontend-starter && npm test`) | 30/11/2026 | **61 réussis, 0 échoué** |
+| Recette navigateur (`node tests-navigateur/run-all.mjs`) | voir [`RESULTATS.md`](tests-navigateur/RESULTATS.md) | **RECETTE_TOTAL** : étape 1 = E1N, étape 2 = E2N, étape 3 = E3N, étape 4 = E4N, étape 5 = E5N, étape 6 = E6N |
 
 Le détail de la recette est dans [`tests-navigateur/RESULTATS.md`](tests-navigateur/RESULTATS.md). Les échecs rencontrés avant d'arriver à ce résultat, et leurs corrections, sont dans [`LIVRABLES_MOST_VIBE.md`](LIVRABLES_MOST_VIBE.md#échecs-rencontrés-pendant-le-projet-et-suites-données) et dans [`RAPPORT_IA.md`](RAPPORT_IA.md).

@@ -25,7 +25,7 @@ L'historique détaillé de chaque demande, avec ses dates, ce qui n'allait pas e
 |---|---|
 | Identité visuelle | Nom MOST VIBE, logo MV. Couleurs de la charte en variables de thème (`--mv-*`), appliquées partout, y compris au studio de mixage. Thème sombre conservé |
 | Navigation | Menu vertical (Accueil, Explorer, Ma bibliothèque, Backing tracks, Audio, Mixage, Amis, Messages, Paramètres ; Administration pour un admin) et barre mobile. Lecteur audio persistant en bas de l'écran |
-| Pages publiques | Accueil et Explorer **sans compte** : 7 styles (hip-hop, afro, électro, pop, jazz, rock, autres), ajouts récents, sélection, mixages, albums. Chaque piste affiche sa pochette, son titre, son style et son auteur |
+| Pages publiques | Accueil et Explorer **sans compte** : 8 styles (hip-hop, afro, électro, pop, jazz, rock, dance, autres), ajouts récents, sélection, mixages, albums. Chaque piste affiche sa pochette, son titre, son style et son auteur |
 | Recherche | Texte libre (titre, auteur, album, tags) et filtres. Seuls les contenus publics sont renvoyés |
 | Droits | Règle d'accès vérifiée par le serveur **à chaque requête**, y compris sur les liens directs vers un fichier audio ou une pochette |
 
@@ -66,9 +66,20 @@ L'historique détaillé de chaque demande, avec ses dates, ce qui n'allait pas e
 | Connexion | Messages précis : serveur injoignable, identifiants incorrects, compte suspendu (avec la raison) |
 | Mise en ligne | Secret JWT obligatoire en production ; CORS limitable aux sites autorisés ; le serveur peut servir le site compilé (une seule adresse) |
 
+### Ajouts du 02/11/2026 — Forme d'onde, téléchargement, commentaires, abonnements, playlists partagées
+
+| Fonctionnalité | Ce qui a été fait |
+|---|---|
+| Forme d'onde | Calculée par le navigateur (Web Audio) à l'envoi, enregistrée en base (64 valeurs). Affichée sur les cartes, dans « Mes fichiers », sur la page de la piste et **dans le lecteur**, où un clic déplace la lecture. Les pistes plus anciennes sont complétées quand leur propriétaire ouvre sa bibliothèque |
+| Page d'une piste (`/t/…`) | Grande forme d'onde, écoute, téléchargement, réactions et commentaires. Partageable par un simple lien |
+| Télécharger | Possible seulement pour une piste que l'on a le droit d'écouter (`401` pour un visiteur, `403` sans droit), avec le titre comme nom de fichier |
+| Commentaires | Selon les droits d'écoute : tout le monde lit ceux d'une piste publique, il faut un compte pour écrire. L'auteur du commentaire et le propriétaire de la piste peuvent le supprimer. Le propriétaire est notifié |
+| S'abonner à un artiste | Sans être ami : ses nouvelles pistes publiques arrivent dans le fil et en notification. Onglet « Abonnements » dans la page Amis |
+| Partager une playlist | Privée, Amis choisis ou Publique, avec un lien à copier. Retrait d'un ami possible. Chacun n'y voit que les pistes qu'il a déjà le droit d'écouter |
+
 ### Base de données
 
-- Quatre migrations **réversibles et sans perte** (001 à 004). Une collection non vide est renommée, jamais effacée. Les paramètres retirés sont d'abord copiés.
+- Cinq migrations **réversibles et sans perte** (001 à 005). Une collection non vide est renommée, jamais effacée. Les paramètres retirés sont d'abord copiés.
 - La vraie base a été **sauvegardée avant chaque migration**. Les sauvegardes sont dans `backend/backups/`, dossier non suivi par Git.
 - Commandes :
   - `npm run backup` et `npm run restore` : sauvegarder et restaurer ;
@@ -80,11 +91,11 @@ L'historique détaillé de chaque demande, avec ses dates, ce qui n'allait pas e
 
 ## 2. Tests effectués et résultats
 
-| Niveau | Commande | Résultat (16/10/2026) |
+| Niveau | Commande | Résultat |
 |---|---|---|
-| Serveur : intégration avec la vraie API et MongoDB (bases de test séparées, effacées avant et après) | `cd backend && npm test` | **34 réussis, 0 échoué** |
-| Interface : tests unitaires Angular | `cd frontend-starter && npm test` | **50 réussis, 0 échoué** |
-| Recette navigateur : Chrome sans fenêtre et muet, comptes A, B et C (A et B amis, C non) | `node tests-navigateur/run-all.mjs` | **197 réussis, 0 échoué** (détail : [`tests-navigateur/RESULTATS.md`](tests-navigateur/RESULTATS.md)) |
+| Serveur : intégration avec la vraie API et MongoDB (bases de test séparées, effacées avant et après) | `cd backend && npm test` | **42 réussis, 0 échoué** (30/11/2026) |
+| Interface : tests unitaires Angular | `cd frontend-starter && npm test` | **61 réussis, 0 échoué** (30/11/2026) |
+| Recette navigateur : Chrome sans fenêtre et muet, comptes A, B et C (A et B amis, C non), 6 étapes | `node tests-navigateur/run-all.mjs` | **234 réussis, 0 échoué** (02/11/2026 ; détail : [`tests-navigateur/RESULTATS.md`](tests-navigateur/RESULTATS.md)) |
 
 La correspondance entre chaque point de la mission et ses tests est dans [`TESTS_MOST_VIBE.md`](TESTS_MOST_VIBE.md).
 
@@ -100,6 +111,7 @@ Les tests ont trouvé de vrais défauts, tous corrigés puis retestés. Les prin
 | Panneau de notifications coupé, carte musicale débordante sur mobile, flèche « retour » visible sur ordinateur | Mise en page corrigée |
 | Backing tracks : la liste recouvrait la colonne d'import | Colonne d'import à largeur garantie, empilement sur écran moyen |
 | Paramètres et administration bloqués sur « Chargement… » quand l'API ne répond pas ; compteurs « 0 » trompeurs | Vrais états d'erreur |
+| Page d'une piste : style et auteur illisibles sur le bandeau bleu (un style global `.hero` donnait le fond bleu, pas les couleurs de texte) | Textes du bandeau passés en blanc |
 | Après une session expirée, retour à l'accueil au lieu de la page demandée | Page d'origine conservée |
 
 Certains échecs venaient de **mes propres outils de test**, pas de l'application :
