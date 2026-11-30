@@ -230,7 +230,6 @@ Détail : [`TESTS_MOST_VIBE.md`](TESTS_MOST_VIBE.md) et [`tests-navigateur/RESUL
 
 Ce projet a été réalisé **en groupe**. Chaque membre a développé **sa propre version** de l'application sur son ordinateur, à partir du même sujet et avec **les mêmes fonctionnalités**. L'interface et certains choix de réalisation diffèrent d'une version à l'autre.
 
-**Ce dépôt contient la version d'Ingride Noubessi.**
 
 | Membre | Dépôt |
 |---|---|
