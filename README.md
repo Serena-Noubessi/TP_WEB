@@ -234,9 +234,8 @@ Ce projet a été réalisé **en groupe**. Chaque membre a développé **sa prop
 
 | Membre | Dépôt |
 |---|---|
-| Ingride Noubessi | [Serena-Noubessi/TP_WEB](https://github.com/Serena-Noubessi/TP_WEB) (ce dépôt) |
-| *Nom Prénom* | *lien vers son dépôt* |
-| *Nom Prénom* | *lien vers son dépôt* |
+| Ingride NOUBESSI TAKOUGA | [Serena-Noubessi/TP_WEB](https://github.com/Serena-Noubessi/TP_WEB) (ce dépôt) |
+| Guy Wilfried TCHOUTA | [most-wilfried](https://github.com/most-wilfried) |
 
 ---
 
